@@ -1,0 +1,2171 @@
+<!-- Tactical 2 — 5×5 Warehouse Battlefield -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — 5×5 Warehouse Tactical Battlefield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Tactical Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../tactical-briefing/TacticalBriefing.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Briefing</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saltwind Warehouse &amp; Quay — Tactical Grid</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Exchange 1 of 3 · Objective: Open route to North Office (E2) &amp; escort 6 workers to Quay Exit (E5)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">Reserve: $350</span>
+          <a href="../tactical-negotiation/TacticalNegotiation.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-md">Contact Opposing Commander</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 12-Col Workspace: 5x5 Battlefield (7 cols) + Team Status & Order Review (5 cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left (7 cols): 5x5 Grid + Legend -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Step 1: Select a team · Step 2: Choose action &amp; target · Step 3: Confirm order</p>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Proposed Tactical UI</span>
+        </div>
+
+        <!-- 5x5 Grid (Rows A-E, Cols 1-5) -->
+        <div class="grid grid-cols-5 gap-gutter-xs bg-light-surface-dim/50 p-gutter-sm rounded border border-light-outline-variant">
+
+          <!-- Row A: Service Route -->
+          <button type="button" onclick="selectTeam(&#39;C&#39;)" class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between hover:border-gold-accent">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">A1 · Street</span>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-district-stoneworks-container text-on-district-stoneworks-container font-label text-label-sm">Team C: Dockwrights</span>
+          </button>
+          <button type="button" onclick="setTarget(&#39;A2&#39;)" class="min-h-24 p-gutter-xs rounded border-2 border-dashed border-success bg-success-container/30 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-success-container tabular-nums">A2 · Alley</span>
+            <span class="font-label text-label-sm text-on-success-container">Reachable (Service)</span>
+          </button>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">A3 · Service</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Side Corridor</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">A4 · Service</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">North Catwalk</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">A5 · Wall</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Brick Bulkhead</span>
+          </div>
+
+          <!-- Row B: Main Entrance & Interior -->
+          <button type="button" onclick="selectTeam(&#39;A&#39;)" class="min-h-24 p-gutter-xs rounded border-2 border-gold-accent bg-gold-tint text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-gold-tint tabular-nums">B1 · Approach</span>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Team A: Wardens ★</span>
+          </button>
+          <button type="button" onclick="setTarget(&#39;B2&#39;)" class="min-h-24 p-gutter-xs rounded border-2 border-dashed border-gold-accent bg-warning-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-warning-container tabular-nums">B2 · Chained</span>
+            <span class="font-label text-label-sm text-on-warning-container">Warehouse Gate</span>
+          </button>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">B3 · Interior</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Loading Bay</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">B4 · Interior</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Office Hallway</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-error bg-light-error-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container tabular-nums">B5 · Objective</span>
+            <span class="font-label text-label-sm text-light-on-error-container">North Office (6 Workers)</span>
+          </div>
+
+          <!-- Row C: Courtyard -->
+          <button type="button" onclick="selectTeam(&#39;B&#39;)" class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between hover:border-gold-accent">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">C1 · Approach</span>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-district-market-container text-on-district-market-container font-label text-label-sm">Team B: Escorts</span>
+          </button>
+          <button type="button" onclick="setTarget(&#39;C2&#39;)" class="min-h-24 p-gutter-xs rounded border border-light-error bg-light-error-container/60 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container tabular-nums">C2 · Courtyard</span>
+            <span class="font-label text-label-sm text-light-on-error-container">Valenti Pickets (Sight)</span>
+          </button>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">C3 · Courtyard</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Open Apron</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">C4 · Cover</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Timber Crates (?)</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">C5 · Quay</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Crane Apron</span>
+          </div>
+
+          <!-- Row D: Storage & Quay -->
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">D1 · Fence</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Perimeter Wall</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">D2 · Storage</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Container Cover</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-error bg-light-error-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container tabular-nums">D3 · Storage</span>
+            <span class="font-label text-label-sm text-light-on-error-container">Reyes Command (?)</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">D4 · Quay</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">South Slipway</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">D5 · Quay</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Mooring Lane</span>
+          </div>
+
+          <!-- Row E: Extraction -->
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-district-stoneworks-container tabular-nums">E1 · Water</span>
+            <span class="font-body text-body-sm text-on-district-stoneworks-container">Harbour Basin</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-district-stoneworks-container tabular-nums">E2 · Water</span>
+            <span class="font-body text-body-sm text-on-district-stoneworks-container">Harbour Basin</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40 text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-district-stoneworks-container tabular-nums">E3 · Water</span>
+            <span class="font-body text-body-sm text-on-district-stoneworks-container">Harbour Basin</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">E4 · Quay</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Extraction Gate</span>
+          </div>
+          <div class="min-h-24 p-gutter-xs rounded border-2 border-success bg-success-container text-left flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-success-container tabular-nums">E5 · Exit</span>
+            <span class="font-label text-label-sm text-on-success-container">Safe Extraction</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-gutter-md text-body-sm font-body text-light-on-surface-variant">
+          <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-gold-tint border border-gold-accent inline-block"></span> Selected Team</span>
+          <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-success-container border border-success inline-block"></span> Reachable / Safe Exit</span>
+          <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-error-container border border-light-error inline-block"></span> Observed / Objective</span>
+          <span>(?) Unverified cover — requires Scout/Inspect</span>
+        </div>
+      </section>
+
+      <!-- Right (5 cols): Team Status Fields + Contextual Actions + Order Review -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- Selected Team Separate Status Fields -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+            <h2 id="team-name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Team A — Wardens (Marcus)</h2>
+            <span class="px-gutter-xs py-gutter-xs rounded-sm bg-gold-tint text-on-gold-tint font-label text-label-sm">Selected</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs mb-gutter-sm">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Position</span>
+              <span id="team-pos" class="font-mono text-mono-md text-light-on-surface tabular-nums">B1</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Personnel</span>
+              <span id="team-pers" class="font-mono text-mono-md text-light-on-surface tabular-nums">4 / 4</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Cohesion</span>
+              <span id="team-coh" class="font-mono text-mono-md text-success tabular-nums">Steady (3)</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Fatigue</span>
+              <span id="team-fat" class="font-mono text-mono-md text-light-on-surface tabular-nums">Fresh</span>
+            </div>
+          </div>
+          <p id="team-status" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Current order: Ready at B1 Main Gate Approach.</p>
+        </div>
+
+        <!-- Contextual Actions (with disabled explanation) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Contextual Actions</h3>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" onclick="chooseAction(&#39;Interact with Objective — Unchain Gate (B2)&#39;)" class="p-gutter-sm rounded border-2 border-gold-accent bg-gold-tint text-left">
+              <span class="font-label text-label-md text-on-gold-tint block">Unchain Gate (B2)</span>
+              <span class="font-body text-body-sm text-on-gold-tint">Interact with objective</span>
+            </button>
+            <button type="button" onclick="chooseAction(&#39;Move to A2 (Service Alley)&#39;)" class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="font-label text-label-md text-light-on-surface block">Move</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Advance to A2 / B2</span>
+            </button>
+            <button type="button" onclick="chooseAction(&#39;Scout / Inspect Container Cover (C4)&#39;)" class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="font-label text-label-md text-light-on-surface block">Scout / Inspect</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Check C4 cover</span>
+            </button>
+            <button type="button" onclick="chooseAction(&#39;Support Team B (Escorts)&#39;)" class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="font-label text-label-md text-light-on-surface block">Support Team</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Cover adjacent flank</span>
+            </button>
+            <button type="button" onclick="chooseAction(&#39;Hold Position at B1&#39;)" class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="font-label text-label-md text-light-on-surface block">Hold Position</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Preserve cohesion</span>
+            </button>
+            <button type="button" disabled class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-dim text-left cursor-not-allowed">
+              <span class="font-label text-label-md text-light-on-surface block">Pressure / Attack</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Disabled: gate B2 chained</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Review & Guaranteed vs Possible Consequences (No % odds) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order Review</h3>
+            <span class="font-label text-label-sm text-light-secondary">Unconfirmed</span>
+          </div>
+          <p id="order-summary" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Team A (Wardens): Unchain Warehouse Gate at B2 while Team C flanks via A2.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <div class="bg-success-container/50 border border-success rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-on-success-container block">Guaranteed Effect</span>
+              <span class="font-body text-body-sm text-on-success-container">Opens B2–B3 interior corridor; Team C reaches A2 unseen.</span>
+            </div>
+            <div class="bg-warning-container/50 border border-warning rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-on-warning-container block">Possible Consequence</span>
+              <span class="font-body text-body-sm text-on-warning-container">C2 pickets may contest B2 threshold; light fatigue gain.</span>
+            </div>
+          </div>
+
+          <a href="../tactical-report/TacticalReport.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Confirm Orders &amp; Observe Response</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const TEAMS = {
+      A: { name: 'Team A — Wardens (Marcus)', pos: 'B1', pers: '4 / 4', coh: 'Steady (3)', fat: 'Fresh', status: 'Current order: Unchain Gate (B2).' },
+      B: { name: 'Team B — Harbour Escorts (Elena)', pos: 'C1', pers: '3 / 3', coh: 'Steady (3)', fat: 'Fresh', status: 'Current order: Hold C1 & watch Courtyard C2.' },
+      C: { name: 'Team C — Dockwrights (Tomás)', pos: 'A1', pers: '3 / 3', coh: 'Steady (2)', fat: 'Light', status: 'Current order: Move to A2 Service Alley.' }
+    };
+    function selectTeam(id) {
+      const t = TEAMS[id];
+      if (!t) return;
+      document.getElementById('team-name').textContent = t.name;
+      document.getElementById('team-pos').textContent = t.pos;
+      document.getElementById('team-pers').textContent = t.pers;
+      document.getElementById('team-coh').textContent = t.coh;
+      document.getElementById('team-fat').textContent = t.fat;
+      document.getElementById('team-status').textContent = t.status;
+    }
+    function chooseAction(text) {
+      document.getElementById('order-summary').textContent = document.getElementById('team-name').textContent + ': ' + text;
+    }
+    function setTarget(cell) {
+      document.getElementById('order-summary').textContent = 'Target selected: ' + cell + ' — ready to confirm order.';
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Tactical 2B — Illustrated Warehouse Map -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — Illustrated Warehouse Tactical Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .token-group .hover-label { opacity: 0; pointer-events: none; transition: opacity 120ms ease-out; }
+    .token-group:hover .hover-label, .token-group.is-selected .hover-label { opacity: 1; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Compact Top Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm">
+      <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../tactical-briefing/TacticalBriefing.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Briefing</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saltwind Warehouse &amp; Quay</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Exchange 1 of 3 · Bellini Response vs. Valenti Obstruction</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../tactical-unit-sheet/TacticalUnitSheet.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-gold-accent">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">groups</span>
+            <span>Unit &amp; Clan Sheet</span>
+          </a>
+          <button type="button" id="toggle-grid-btn" onclick="toggleGrid()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-gold-accent">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">grid_on</span>
+            <span>Grid: Faint</span>
+          </button>
+          <button type="button" id="toggle-coords-btn" onclick="toggleCoords()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:border-gold-accent">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">pin_drop</span>
+            <span>Coords: Off</span>
+          </button>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">Reserve: $350</span>
+          <a href="../tactical-negotiation/TacticalNegotiation.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-md">Contact Commander</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 75% Map / 25% Side Panel Layout -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-gutter-md py-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+      <!-- Left (~75% / 9 cols): Collapsible Marcus Report Strip + Continuous Illustrated Tactical Map -->
+      <section class="lg:col-span-9 flex flex-col gap-gutter-sm">
+
+        <!-- Collapsible Commander Marcus Short Report Strip -->
+        <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
+          <summary class="flex items-center justify-between gap-gutter-sm cursor-pointer list-none">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8UPWujWSBUrFp6NjkpeMWKhzR65spfw-g9MQZkGD8Czlw_NBEtfjELDlWIjJALiBS2fJoR7OAJjNwfkH9Ccf0d0a_ndvUVDP5YPs2RXq2DP349lME-53PgymXxIqh0gfqDkmMXCvlKqxf2fzXBbGLBe17RF9c-oBwHUAlEZUpZXugzd7GI2LuOoY6DB1Mfvratqi0hWgzSrLptVyMj2a0d2Ys7zYlEel4GDlv9LUkfH9rHydjVR8jRVcQnZLEKYvMKQ" alt="Commander Marcus" class="w-7 h-7 rounded object-cover border border-light-outline-variant">
+              <span class="font-label text-label-md text-light-on-surface">Marcus: &#34;Main gate is chained. Service alley on the north wall is open; Valenti enforcers hold the courtyard.&#34;</span>
+            </div>
+            <span class="font-label text-label-sm text-light-secondary">Expand Report</span>
+          </summary>
+          <div class="pt-gutter-sm mt-gutter-sm border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+            <p><strong class="text-light-on-surface">Situation:</strong> 6 civilians sheltered in North Office; Valenti enforcer squad observed in courtyard.</p>
+            <p><strong class="text-light-on-surface">Observed:</strong> Front gate chained; narrow north service alley unguarded.</p>
+            <p><strong class="text-light-on-surface">Uncertain:</strong> Unidentified contact near south cargo cover (?).</p>
+          </div>
+        </details>
+
+        <!-- Continuous Top-Down Illustrated Tactical Map -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-sm shadow-sm">
+          <svg id="tactical-map-svg" viewBox="0 0 920 650" class="w-full h-auto block rounded" role="img" aria-label="Illustrated top-down tactical map of Saltwind Warehouse and Quay with Bellini Guard, Bellini Scout, Bellini Specialist, Valenti Enforcer, unknown contact, and civilians">
+            <defs>
+              <pattern id="cobble" width="28" height="20" patternUnits="userSpaceOnUse">
+                <rect width="28" height="20" fill="#DDD0BE"></rect>
+                <rect x="2" y="2" width="11" height="7" rx="2" fill="#D2C2AD" stroke="#BEB09C" stroke-width="0.6"></rect>
+                <rect x="15" y="2" width="11" height="7" rx="2" fill="#D7C8B4" stroke="#BEB09C" stroke-width="0.6"></rect>
+                <rect x="8" y="11" width="12" height="7" rx="2" fill="#CFC0AA" stroke="#BEB09C" stroke-width="0.6"></rect>
+              </pattern>
+              <pattern id="stonefloor" width="36" height="36" patternUnits="userSpaceOnUse">
+                <rect width="36" height="36" fill="#EFE4D4"></rect>
+                <path d="M 0 36 L 36 36 M 36 0 L 36 36" stroke="#DFD1BE" stroke-width="0.8"></path>
+              </pattern>
+              <pattern id="timberdeck" width="40" height="12" patternUnits="userSpaceOnUse">
+                <rect width="40" height="12" fill="#C4A886"></rect>
+                <line x1="0" y1="6" x2="40" y2="6" stroke="#A68967" stroke-width="0.8"></line>
+                <line x1="20" y1="0" x2="20" y2="12" stroke="#A68967" stroke-width="0.6"></line>
+              </pattern>
+            </defs>
+
+            <!-- 1. HARBOUR WATER -->
+            <rect x="0" y="0" width="920" height="650" fill="#B5C8D6"></rect>
+            <g stroke="#8CA8BC" stroke-width="1.4" fill="none" opacity="0.7">
+              <path d="M 760 75 Q 795 68 830 75 T 900 75"></path>
+              <path d="M 765 200 Q 800 193 835 200 T 905 200"></path>
+              <path d="M 760 355 Q 795 348 830 355 T 900 355"></path>
+              <path d="M 750 510 Q 785 503 820 510 T 890 510"></path>
+              <path d="M 320 615 Q 370 608 420 615 T 520 615 T 620 615"></path>
+            </g>
+
+            <!-- 2. QUAY & WATERFRONT APRON -->
+            <rect x="175" y="15" width="575" height="555" fill="#E6D8C5"></rect>
+            <rect x="670" y="15" width="80" height="555" fill="url(#timberdeck)" stroke="#7A5B3E" stroke-width="2"></rect>
+            <rect x="175" y="510" width="575" height="60" fill="url(#timberdeck)" stroke="#7A5B3E" stroke-width="2"></rect>
+            <g fill="#5A3E28" stroke="#3B2718" stroke-width="1">
+              <circle cx="742" cy="55" r="5"></circle><circle cx="742" cy="145" r="5"></circle><circle cx="742" cy="235" r="5"></circle>
+              <circle cx="742" cy="345" r="5"></circle><circle cx="742" cy="445" r="5"></circle><circle cx="742" cy="535" r="5"></circle>
+              <circle cx="240" cy="562" r="5"></circle><circle cx="380" cy="562" r="5"></circle><circle cx="520" cy="562" r="5"></circle>
+            </g>
+
+            <!-- 3. COBBLED STREET & DEPLOYMENT ZONE -->
+            <rect x="0" y="0" width="180" height="650" fill="url(#cobble)"></rect>
+            <line x1="180" y1="0" x2="180" y2="570" stroke="#9B8B77" stroke-width="2"></line>
+            <rect x="16" y="42" width="146" height="440" rx="8" fill="#1F3A60" fill-opacity="0.06" stroke="#1F3A60" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+            <text x="89" y="34" text-anchor="middle" fill="#1F3A60" font-family="Proza Libre, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">DEPLOYMENT</text>
+
+            <!-- 4. NARROW SERVICE ALLEY -->
+            <rect x="180" y="25" width="490" height="72" fill="#D8C9B5" stroke="#9B8B77" stroke-width="1"></rect>
+            <text x="410" y="44" text-anchor="middle" fill="#554243" font-family="Proza Libre, sans-serif" font-size="10" font-weight="600" letter-spacing="0.5">SERVICE ALLEY</text>
+
+            <!-- 5. WAREHOUSE INTERIOR -->
+            <rect x="195" y="97" width="465" height="318" fill="url(#stonefloor)"></rect>
+
+            <!-- Reachable-Area Overlay -->
+            <g id="reachable-overlay">
+              <path d="M 24 145 L 185 145 L 185 335 L 24 335 Z" fill="#1F3A60" fill-opacity="0.10" stroke="#1F3A60" stroke-width="1.2" stroke-dasharray="4 3"></path>
+              <path d="M 185 190 L 245 190 L 245 280 L 185 280 Z" fill="#C99A3B" fill-opacity="0.16" stroke="#C99A3B" stroke-width="1.5" stroke-dasharray="4 3"></path>
+            </g>
+
+            <!-- North Office -->
+            <rect x="445" y="97" width="215" height="148" fill="#F5E9D6"></rect>
+            <rect x="575" y="120" width="58" height="28" rx="2" fill="#7A5638" stroke="#4A321F" stroke-width="1.2"></rect>
+            <rect x="462" y="110" width="38" height="14" rx="1" fill="#8B6849" stroke="#4A321F" stroke-width="1"></rect>
+
+            <!-- Exterior & Interior Walls -->
+            <g stroke="#3F3229" stroke-width="8" stroke-linecap="square" fill="none">
+              <line x1="195" y1="97" x2="510" y2="97"></line>
+              <line x1="560" y1="97" x2="660" y2="97"></line>
+              <line x1="195" y1="97" x2="195" y2="200"></line>
+              <line x1="195" y1="280" x2="195" y2="415"></line>
+              <line x1="195" y1="415" x2="315" y2="415"></line>
+              <line x1="370" y1="415" x2="660" y2="415"></line>
+              <line x1="660" y1="97" x2="660" y2="290"></line>
+              <line x1="660" y1="355" x2="660" y2="415"></line>
+              <line x1="445" y1="97" x2="445" y2="245"></line>
+              <line x1="445" y1="245" x2="480" y2="245"></line>
+              <line x1="535" y1="245" x2="660" y2="245"></line>
+              <line x1="335" y1="280" x2="335" y2="330"></line>
+              <line x1="335" y1="375" x2="335" y2="415"></line>
+            </g>
+
+            <!-- Doors -->
+            <g stroke="#7A5638" stroke-width="2" fill="none">
+              <line x1="512" y1="97" x2="548" y2="122"></line>
+              <path d="M 558 97 A 42 42 0 0 1 548 122" stroke-dasharray="3 3" stroke-width="1"></path>
+              <line x1="482" y1="245" x2="520" y2="270"></line>
+              <line x1="317" y1="415" x2="355" y2="440"></line>
+              <line x1="660" y1="292" x2="688" y2="332"></line>
+            </g>
+
+            <!-- Chained Front Gate (Valid Target) -->
+            <g id="target-gate" class="cursor-pointer" onclick="selectTarget(&#39;gate&#39;)">
+              <rect x="184" y="202" width="22" height="76" rx="3" fill="#FFF0C2" fill-opacity="0.7" stroke="#9A6700" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+              <line x1="195" y1="202" x2="195" y2="236" stroke="#4A3B31" stroke-width="5"></line>
+              <line x1="195" y1="244" x2="195" y2="278" stroke="#4A3B31" stroke-width="5"></line>
+              <path d="M 188 232 L 202 248 M 202 232 L 188 248" stroke="#BA1A1A" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="195" cy="240" r="6" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            </g>
+
+            <!-- Timber Crates & Stacked Cargo -->
+            <g fill="#8B5E34" stroke="#4A321F" stroke-width="1.5">
+              <rect x="245" y="135" width="38" height="32" rx="2"></rect>
+              <line x1="245" y1="135" x2="283" y2="167" stroke="#5A3E28" stroke-width="1"></line>
+              <line x1="283" y1="135" x2="245" y2="167" stroke="#5A3E28" stroke-width="1"></line>
+              <rect x="288" y="142" width="28" height="25" rx="2" fill="#A07042"></rect>
+              <rect x="218" y="340" width="46" height="42" rx="2"></rect>
+              <line x1="218" y1="340" x2="264" y2="382" stroke="#5A3E28" stroke-width="1"></line>
+              <rect x="385" y="452" width="64" height="34" rx="2" fill="#6D7D8B" stroke="#394652"></rect>
+              <rect x="520" y="445" width="42" height="34" rx="2"></rect>
+              <rect x="566" y="452" width="28" height="26" rx="2" fill="#A07042"></rect>
+            </g>
+
+            <!-- Short Room Labels -->
+            <text x="320" y="215" text-anchor="middle" fill="#6E5B4B" font-family="Crimson Pro, serif" font-size="13.5" font-weight="700" opacity="0.7">Loading Bay</text>
+            <text x="415" y="368" text-anchor="middle" fill="#6E5B4B" font-family="Crimson Pro, serif" font-size="13.5" font-weight="700" opacity="0.7">Storage Hall</text>
+            <text x="530" y="135" text-anchor="middle" fill="#1F3A60" font-family="Crimson Pro, serif" font-size="13" font-weight="700">North Office</text>
+
+            <!-- Extraction Pier -->
+            <g class="cursor-pointer" onclick="selectTarget(&#39;extraction&#39;)">
+              <rect x="672" y="280" width="74" height="84" rx="6" fill="#2D6A4F" fill-opacity="0.18" stroke="#2D6A4F" stroke-width="2" stroke-dasharray="5 3"></rect>
+              <circle cx="709" cy="316" r="14" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="709" y="321" text-anchor="middle" fill="#FFFFFF" font-family="Proza Libre, sans-serif" font-size="11" font-weight="700">EX</text>
+              <text x="709" y="350" text-anchor="middle" fill="#1B4332" font-family="Proza Libre, sans-serif" font-size="8.5" font-weight="700">EXTRACTION</text>
+            </g>
+
+            <!-- Optional Faint Grid & Coords -->
+            <g id="faint-grid" stroke="#887273" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.26">
+              <line x1="90" y1="25" x2="90" y2="570"></line><line x1="180" y1="25" x2="180" y2="570"></line>
+              <line x1="270" y1="25" x2="270" y2="570"></line><line x1="360" y1="25" x2="360" y2="570"></line>
+              <line x1="450" y1="25" x2="450" y2="570"></line><line x1="540" y1="25" x2="540" y2="570"></line>
+              <line x1="630" y1="25" x2="630" y2="570"></line><line x1="720" y1="25" x2="720" y2="570"></line>
+              <line x1="20" y1="100" x2="740" y2="100"></line><line x1="20" y1="190" x2="740" y2="190"></line>
+              <line x1="20" y1="280" x2="740" y2="280"></line><line x1="20" y1="370" x2="740" y2="370"></line>
+              <line x1="20" y1="460" x2="740" y2="460"></line><line x1="20" y1="550" x2="740" y2="550"></line>
+            </g>
+            <g id="coords-overlay" class="hidden" fill="#554243" font-family="Red Hat Mono, monospace" font-size="10" font-weight="600">
+              <text x="130" y="18">1</text><text x="225" y="18">2</text><text x="315" y="18">3</text>
+              <text x="405" y="18">4</text><text x="495" y="18">5</text><text x="585" y="18">6</text>
+              <text x="8" y="65">A</text><text x="8" y="150">B</text><text x="8" y="240">C</text>
+              <text x="8" y="330">D</text><text x="8" y="420">E</text>
+            </g>
+
+            <!-- Route Previews following actual doors & passages -->
+            <!-- Scout previewing Service Alley route -->
+            <path d="M 142 64 L 535 64 L 535 122" fill="none" stroke="#1F3A60" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.85"></path>
+            <!-- Guard/Specialist route to Chained Gate -->
+            <path d="M 118 228 L 184 238" fill="none" stroke="#231A11" stroke-width="2.5" stroke-dasharray="4 3"></path>
+
+            <!-- UNIT SPRITES (Injected cleanly by JS helper for crisp pixel-art readability) -->
+            <g id="map-tokens-layer"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right (~25% / 3 cols): Compact Side Panel -->
+      <aside class="lg:col-span-3 flex flex-col gap-gutter-sm">
+
+        <!-- Selected Squad Card: Leader Portrait, Clan & Role, Stats, Ability/Weakness -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img id="panel-portrait" src="https://lh3.googleusercontent.com/aida/ALJJyrB8UPWujWSBUrFp6NjkpeMWKhzR65spfw-g9MQZkGD8Czlw_NBEtfjELDlWIjJALiBS2fJoR7OAJjNwfkH9Ccf0d0a_ndvUVDP5YPs2RXq2DP349lME-53PgymXxIqh0gfqDkmMXCvlKqxf2fzXBbGLBe17RF9c-oBwHUAlEZUpZXugzd7GI2LuOoY6DB1Mfvratqi0hWgzSrLptVyMj2a0d2Ys7zYlEel4GDlv9LUkfH9rHydjVR8jRVcQnZLEKYvMKQ" alt="Squad Leader" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0 flex-1">
+              <h2 id="panel-squad" class="font-headline text-title-lg text-light-on-surface truncate" data-design-text-token="title-lg">Marcus&#39;s Wardens</h2>
+              <p id="panel-clan-role" class="font-label text-label-sm text-light-secondary">Bellini · Guard</p>
+            </div>
+          </div>
+
+          <!-- Personnel, Cohesion, Fatigue -->
+          <div class="grid grid-cols-3 gap-gutter-xs text-center">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Crew</span>
+              <span id="panel-pers" class="font-mono text-mono-md text-light-on-surface tabular-nums">×4</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Cohesion</span>
+              <span id="panel-coh" class="font-mono text-mono-sm text-success tabular-nums">Steady</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Fatigue</span>
+              <span id="panel-fat" class="font-body text-body-sm font-semibold text-light-on-surface">Fresh</span>
+            </div>
+          </div>
+
+          <!-- Proposed Role Ability, Cost, Target, Limitation -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm space-y-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span id="panel-ability-name" class="font-label text-label-md text-light-on-surface">Hold Chokepoint</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">Concept</span>
+            </div>
+            <p id="panel-ability-desc" class="font-body text-body-sm text-light-on-surface-variant">Protect an adjacent ally or hold a doorway against pressure. <strong class="text-light-on-surface">Weakness:</strong> Limited mobility.</p>
+          </div>
+        </div>
+
+        <!-- Compact Action Strip -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-light-on-surface mb-gutter-xs" data-design-text-token="title-lg">Action Strip</h3>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" onclick="previewAbility(&#39;Hold Chokepoint&#39;, &#39;Gate Threshold&#39;, &#39;Locks doorway against Valenti push; protects nearby Specialist.&#39;)" class="flex items-center gap-gutter-xs p-gutter-xs rounded border-2 border-gold-accent bg-gold-tint text-left">
+              <span class="material-symbols-outlined text-title-md text-on-gold-tint" aria-hidden="true">shield</span>
+              <span class="font-label text-label-sm text-on-gold-tint">Hold Point</span>
+            </button>
+            <button type="button" onclick="previewAbility(&#39;Open Chained Gate&#39;, &#39;Front Gate&#39;, &#39;Specialist cuts chain to open Loading Bay; 1 exchange.&#39;)" class="flex items-center gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">lock_open</span>
+              <span class="font-label text-label-sm text-light-on-surface">Open Gate</span>
+            </button>
+            <button type="button" onclick="previewAbility(&#39;Reconnoitre Alley&#39;, &#39;North Office Door&#39;, &#39;Scout advances unseen along service alley and checks interior.&#39;)" class="flex items-center gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">visibility</span>
+              <span class="font-label text-label-sm text-light-on-surface">Reconnoitre</span>
+            </button>
+            <button type="button" onclick="previewAbility(&#39;Support Ally&#39;, &#39;Adjacent Squad&#39;, &#39;Reduces exposure when Specialist unchains the front gate.&#39;)" class="flex items-center gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">handshake</span>
+              <span class="font-label text-label-sm text-light-on-surface">Support</span>
+            </button>
+            <button type="button" onclick="previewAbility(&#39;Move&#39;, &#39;Street / Alley&#39;, &#39;Reposition along connected doors and open floor.&#39;)" class="flex items-center gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-gold-accent">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">directions_walk</span>
+              <span class="font-label text-label-sm text-light-on-surface">Move</span>
+            </button>
+            <button type="button" disabled class="flex items-center gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-dim text-left cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">gavel</span>
+              <span class="font-label text-label-sm text-light-on-surface">Pressure</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Pressure disabled: Front gate is chained.</p>
+        </div>
+
+        <!-- Target & Effect Preview + Confirm -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Effect Preview</h3>
+            <span class="font-label text-label-sm text-light-secondary">Proposed UI</span>
+          </div>
+          <p id="preview-target" class="font-label text-label-md text-light-on-surface">Target: Gate Threshold</p>
+          <p id="preview-effect" class="font-body text-body-sm text-light-on-surface-variant">Locks doorway against Valenti push; protects nearby Specialist.</p>
+          <a href="../tactical-report/TacticalReport.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">Confirm Order</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="20ba914539041e49===../../images/portrait_commander_marcus.jpg|||d8b75f47df64a163===../../images/portrait_family_head.jpg|||7e57575f660e5a0c===../../images/portrait_nora_supervisor.jpg|||c98fb97ca4ce7e70===../../images/portrait_dante_reyes.jpg">
+    const CLANS = {
+      bellini: { primary: '#1F3A60', accent: '#C99A3B', label: 'Bellini' },
+      valenti: { primary: '#6B1426', accent: '#F4ECE0', label: 'Valenti' },
+      ferraro: { primary: '#234F36', accent: '#C8D1D8', label: 'Ferraro' },
+      moretti: { primary: '#4B2D63', accent: '#B57644', label: 'Moretti' },
+      civilian: { primary: '#8A8175', accent: '#EDE6DA', label: 'Civilian' }
+    };
+
+    // Pixel-art 16x18 SVG sprite builder inspired by chunky tabletop character silhouettes
+    function buildPixelSprite(role, clanKey) {
+      const c = CLANS[clanKey];
+      const skin = '#E8B892';
+      const dark = '#1E1612';
+      let gear = '';
+      if (role === 'guard') {
+        // Peaked cap, broad vest, shield at side
+        gear = `
+          <rect x="4" y="1" width="8" height="2" fill="${c.primary}" />
+          <rect x="3" y="3" width="10" height="1" fill="${c.accent}" />
+          <rect x="3" y="9" width="10" height="5" fill="${c.primary}" />
+          <rect x="5" y="9" width="6" height="4" fill="${c.accent}" />
+          <rect x="1" y="9" width="2" height="5" fill="${c.accent}" />
+        `;
+      } else if (role === 'scout') {
+        // Hooded silhouette + binoculars
+        gear = `
+          <rect x="4" y="1" width="8" height="3" fill="${c.primary}" />
+          <rect x="4" y="9" width="8" height="5" fill="${c.primary}" />
+          <rect x="5" y="7" width="6" height="2" fill="${dark}" />
+          <rect x="6" y="7" width="1" height="1" fill="${c.accent}" />
+          <rect x="9" y="7" width="1" height="1" fill="${c.accent}" />
+        `;
+      } else if (role === 'enforcer') {
+        // Wide fedora + sunglasses + heavy trench coat
+        gear = `
+          <rect x="2" y="2" width="12" height="1" fill="${dark}" />
+          <rect x="4" y="0" width="8" height="2" fill="${c.primary}" />
+          <rect x="4" y="5" width="8" height="2" fill="${dark}" />
+          <rect x="2" y="9" width="12" height="6" fill="${c.primary}" />
+          <rect x="7" y="9" width="2" height="5" fill="${c.accent}" />
+        `;
+      } else if (role === 'specialist') {
+        // Cap + goggles on brow + tool bag & wrench
+        gear = `
+          <rect x="4" y="1" width="8" height="2" fill="${c.primary}" />
+          <rect x="5" y="3" width="6" height="1" fill="${c.accent}" />
+          <rect x="4" y="9" width="8" height="5" fill="${c.primary}" />
+          <rect x="12" y="10" width="2" height="4" fill="${c.accent}" />
+          <rect x="2" y="11" width="2" height="3" fill="#6E5034" />
+        `;
+      } else {
+        // Civilian worker
+        gear = `
+          <rect x="4" y="1" width="8" height="2" fill="${c.primary}" />
+          <rect x="4" y="9" width="8" height="5" fill="${c.accent}" />
+        `;
+      }
+
+      return `
+        <svg x="-16" y="-20" width="32" height="36" viewBox="0 0 16 18" shape-rendering="crispEdges">
+          <rect x="4" y="3" width="8" height="6" fill="${skin}" />
+          <rect x="5" y="5" width="2" height="2" fill="${dark}" />
+          <rect x="9" y="5" width="2" height="2" fill="${dark}" />
+          <rect x="4" y="14" width="3" height="3" fill="${dark}" />
+          <rect x="9" y="14" width="3" height="3" fill="${dark}" />
+          ${gear}
+        </svg>
+      `;
+    }
+
+    const UNITS = [
+      {
+        id: 'guard', x: 112, y: 198, clan: 'bellini', role: 'guard', count: '×4',
+        selected: true, status: null,
+        squad: "Marcus's Wardens", clanRole: 'Bellini · Guard', coh: 'Steady', fat: 'Fresh',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrB8UPWujWSBUrFp6NjkpeMWKhzR65spfw-g9MQZkGD8Czlw_NBEtfjELDlWIjJALiBS2fJoR7OAJjNwfkH9Ccf0d0a_ndvUVDP5YPs2RXq2DP349lME-53PgymXxIqh0gfqDkmMXCvlKqxf2fzXBbGLBe17RF9c-oBwHUAlEZUpZXugzd7GI2LuOoY6DB1Mfvratqi0hWgzSrLptVyMj2a0d2Ys7zYlEel4GDlv9LUkfH9rHydjVR8jRVcQnZLEKYvMKQ',
+        ability: 'Hold Chokepoint',
+        desc: 'Protect an adjacent ally or hold a doorway against pressure. Weakness: Limited mobility.'
+      },
+      {
+        id: 'specialist', x: 158, y: 280, clan: 'bellini', role: 'specialist', count: '×3',
+        selected: false, status: 'fatigued',
+        squad: "Tomás's Dockwrights", clanRole: 'Bellini · Specialist', coh: 'Steady', fat: 'Fatigued',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBTQaIiT4y9BwpKmX7OMws5p8eO-Pr2ipctfXmYCWABodsInM3QjfKl3KxYild0WdbBDonxIpkSExuzGk96UK9f-zmQkuWVUf37wxQyCXVnipU9pVlsm2m7ikl0O-RN0ODbV_Kg40ty9OhNOEEhNfzeN42j0fQwVtBIKs9KNFudXoGnEbeVUjIUjr_JdXvd1kYLIgB7jEsmsLlI14n3-B8pwaq4MA37Po3GqGeqfVhbKCX0wn-yv4C4gYtiXTuy',
+        ability: 'Open Blocked Access',
+        desc: 'Cut chains, unlock gates, or complete mission interactions. Weakness: Vulnerable without support.'
+      },
+      {
+        id: 'scout', x: 138, y: 64, clan: 'bellini', role: 'scout', count: '×3',
+        selected: false, status: null,
+        squad: "Elena's Outriders", clanRole: 'Bellini · Scout', coh: 'Steady', fat: 'Fresh',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrDZ01jXbOAALXDsSRm5mYmIbki97mwXJgpqXWH93rmOQDrxfCKAmpD663ioHqOtZzPYdKJrUy4rIqy8P4oNma5I0kO8ZJswB4pD26xcwmMBJU_SB0jTaqi9AnC13j6VHLSWxd3Zf0qHFL_8zL-7q5BaK7hmKNDikFUmp2PT1GI_EECUlYpzWmyEqqQv7vaT544U_hYS1MsYkK3Z1mkrtLq4gNRqNAtqR-mSBAAsGWtXtsqZ_OYELAA-Imy4EKxpe8wF',
+        ability: 'Reconnoitre Route',
+        desc: 'Reveal uncertain positions and slip through narrow alleys. Weakness: Poor at holding contested ground.'
+      },
+      {
+        id: 'enforcer', x: 315, y: 462, clan: 'valenti', role: 'enforcer', count: '×3',
+        selected: false, status: null,
+        squad: "Dante's Enforcers", clanRole: 'Valenti · Enforcer', coh: 'Firm', fat: 'Fresh',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBE9MJ1sDFDiSt4BiMWfoT62OA7ckmFSC0cKnhG2dVZAwP3fGty7eqciwfFikZntB18aHNXozwjNQRevGZ55Qb4J_cmYiPr42gFlu28450Bu0M_IHiFcl5Hfj7lwTFXFqTPVqj-KUPtrGN6QQtNhNRh0DZrRCEGNe2TPXJYSYMTcs2XXk_HXS6Q2NMrtkf70JyLJYp5WR1YvhGhuDO5HcVV__Nu-BJkHEeOfdPUbxmr4HZ9l6nyBKqeEoeAMThg',
+        ability: 'Pressure Position',
+        desc: 'Contest defended thresholds and force defenders back. Weakness: Greater fatigue exposure.'
+      }
+    ];
+
+    function renderTokens() {
+      const layer = document.getElementById('map-tokens-layer');
+      let html = '';
+
+      // 1. Civilians inside North Office
+      html += `
+        <g class="token-group cursor-pointer" transform="translate(525, 192)" onclick="selectCivilian()">
+          <ellipse cx="0" cy="14" rx="22" ry="7" fill="#8A8175" fill-opacity="0.35" stroke="#6E655A" stroke-width="1.5" />
+          ${buildPixelSprite('civilian', 'civilian')}
+          <rect x="14" y="-16" width="22" height="14" rx="3" fill="#EDE6DA" stroke="#6E655A" stroke-width="1" />
+          <text x="25" y="-6" text-anchor="middle" fill="#231A11" font-family="Red Hat Mono, monospace" font-size="9" font-weight="700">×6</text>
+          <g class="hover-label">
+            <rect x="-46" y="20" width="92" height="16" rx="3" fill="#231A11" />
+            <text x="0" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Proza Libre, sans-serif" font-size="9" font-weight="600">Dock Workers</text>
+          </g>
+        </g>
+      `;
+
+      // 2. Unknown Enemy Contact (?)
+      html += `
+        <g class="token-group cursor-pointer" transform="translate(550, 495)" onclick="selectTarget('cargo')">
+          <circle cx="0" cy="0" r="15" fill="#392F24" stroke="#FFF0C2" stroke-width="2" />
+          <text x="0" y="5" text-anchor="middle" fill="#FFF0C2" font-family="Crimson Pro, serif" font-size="16" font-weight="700">?</text>
+          <g class="hover-label">
+            <rect x="-52" y="18" width="104" height="16" rx="3" fill="#231A11" />
+            <text x="0" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Proza Libre, sans-serif" font-size="9" font-weight="600">Unverified Contact</text>
+          </g>
+        </g>
+      `;
+
+      // 3. Squad Tokens
+      UNITS.forEach(u => {
+        const c = CLANS[u.clan];
+        const selRing = u.selected ? `<circle cx="0" cy="2" r="24" fill="none" stroke="#FFFFFF" stroke-width="4" /><circle cx="0" cy="2" r="24" fill="none" stroke="#231A11" stroke-width="1.5" stroke-dasharray="5 3" />` : '';
+        const statusPip = u.status === 'fatigued' ? `<circle cx="-15" cy="-14" r="6" fill="#FFF0C2" stroke="#9A6700" stroke-width="1.5" /><text x="-15" y="-11" text-anchor="middle" fill="#4D3200" font-family="Proza Libre, sans-serif" font-size="8" font-weight="700">!</text>` : '';
+        const roleLetter = u.role[0].toUpperCase();
+
+        html += `
+          <g class="token-group ${u.selected ? 'is-selected' : ''} cursor-pointer" transform="translate(${u.x}, ${u.y})" onclick="selectUnit('${u.id}')">
+            ${selRing}
+            <ellipse cx="0" cy="14" rx="16" ry="6" fill="${c.primary}" stroke="${c.accent}" stroke-width="2" />
+            ${buildPixelSprite(u.role, u.clan)}
+            <!-- Role Badge -->
+            <circle cx="-14" cy="10" r="7" fill="${c.primary}" stroke="${c.accent}" stroke-width="1.2" />
+            <text x="-14" y="13" text-anchor="middle" fill="#FFFFFF" font-family="Proza Libre, sans-serif" font-size="8" font-weight="700">${roleLetter}</text>
+            <!-- Personnel Count -->
+            <rect x="11" y="-16" width="21" height="14" rx="3" fill="#FFFFFF" stroke="${c.primary}" stroke-width="1.2" />
+            <text x="21.5" y="-6" text-anchor="middle" fill="#231A11" font-family="Red Hat Mono, monospace" font-size="9" font-weight="700">${u.count}</text>
+            ${statusPip}
+            <!-- Temporary Hover / Selection Label -->
+            <g class="hover-label">
+              <rect x="-54" y="22" width="108" height="17" rx="3" fill="#231A11" />
+              <text x="0" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Proza Libre, sans-serif" font-size="9" font-weight="600">${u.squad}</text>
+            </g>
+          </g>
+        `;
+      });
+
+      layer.innerHTML = html;
+    }
+
+    function selectUnit(id) {
+      UNITS.forEach(u => u.selected = (u.id === id));
+      const u = UNITS.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('panel-portrait').src = u.portrait;
+      document.getElementById('panel-squad').textContent = u.squad;
+      document.getElementById('panel-clan-role').textContent = u.clanRole;
+      document.getElementById('panel-pers').textContent = u.count;
+      document.getElementById('panel-coh').textContent = u.coh;
+      document.getElementById('panel-fat').textContent = u.fat;
+      document.getElementById('panel-ability-name').textContent = u.ability;
+      document.getElementById('panel-ability-desc').textContent = u.desc;
+      renderTokens();
+    }
+
+    function selectCivilian() {
+      document.getElementById('preview-target').textContent = 'Target: 6 Dock Workers (North Office)';
+      document.getElementById('preview-effect').textContent = 'Neutral civilians awaiting escort to the Quay Extraction Pier.';
+    }
+
+    function selectTarget(key) {
+      if (key === 'gate') previewAbility('Open Chained Gate', 'Front Gate', 'Specialist cuts chain to open Loading Bay; Guard covers threshold.');
+      if (key === 'extraction') previewAbility('Escort Workers', 'Quay Extraction Pier', 'Completes primary rescue objective once civilians reach pier.');
+      if (key === 'cargo') previewAbility('Reconnoitre', 'Unverified Contact (?)', 'Reveals whether Valenti reserves are staged behind south cargo.');
+    }
+
+    function previewAbility(name, target, effect) {
+      document.getElementById('preview-target').textContent = 'Target: ' + target;
+      document.getElementById('preview-effect').textContent = effect;
+    }
+
+    let gridVisible = true;
+    let coordsVisible = false;
+    function toggleGrid() {
+      gridVisible = !gridVisible;
+      document.getElementById('faint-grid').classList.toggle('hidden', !gridVisible);
+      document.getElementById('toggle-grid-btn').querySelector('span:last-child').textContent = gridVisible ? 'Grid: Faint' : 'Grid: Off';
+    }
+    function toggleCoords() {
+      coordsVisible = !coordsVisible;
+      document.getElementById('coords-overlay').classList.toggle('hidden', !coordsVisible);
+      document.getElementById('toggle-coords-btn').querySelector('span:last-child').textContent = coordsVisible ? 'Coords: On' : 'Coords: Off';
+    }
+
+    renderTokens();
+  </script>
+
+
+</body></html>
+
+<!-- Tactical 3 — Conflict Negotiation -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — Conflict Negotiation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../tactical-battlefield/TacticalBattlefield.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Return to Battlefield (Unchanged)</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Conflict Parley — Saltwind Warehouse &amp; Quay</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Screen 3 of 5 · Opening parley consumes 0 tactical exchanges unless terms are amended</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-gold-tint border border-gold-accent font-mono text-mono-sm text-on-gold-tint tabular-nums">Treasury Reserve: $350</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Counterpart Statement Banner -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBE9MJ1sDFDiSt4BiMWfoT62OA7ckmFSC0cKnhG2dVZAwP3fGty7eqciwfFikZntB18aHNXozwjNQRevGZ55Qb4J_cmYiPr42gFlu28450Bu0M_IHiFcl5Hfj7lwTFXFqTPVqj-KUPtrGN6QQtNhNRh0DZrRCEGNe2TPXJYSYMTcs2XXk_HXS6Q2NMrtkf70JyLJYp5WR1YvhGhuDO5HcVV__Nu-BJkHEeOfdPUbxmr4HZ9l6nyBKqeEoeAMThg" alt="Dante Reyes, Valenti Field Commander" class="w-20 h-20 rounded object-cover border border-light-outline-variant shrink-0">
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dante Reyes</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Valenti Field Commander</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">&#34;We have no quarrel with your loaders. Pay the quay transit fee and acknowledge our east-pier mooring right, and we unchain the gate before nightfall.&#34;</p>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Offer Comparison -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Their Offer -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="inline-block px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm mb-gutter-sm">Their Proposal</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm" data-design-text-token="headline-md">Quay Access Toll &amp; Pier Concession</h3>
+            <ul class="font-body text-body-md text-light-on-surface-variant space-y-gutter-sm list-disc pl-gutter-md">
+              <li>Immediate release of all 6 workers from North Office (E2).</li>
+              <li>Unchain main gate (B2) with 0 personnel injury.</li>
+              <li>Immediate payment of <strong class="font-mono text-light-on-surface tabular-nums">$220</strong> from operational reserve.</li>
+              <li>Grant Valenti Syndicate east-pier mooring access for <strong class="font-mono text-light-on-surface tabular-nums">3 rounds</strong>.</li>
+            </ul>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">Battlefield Effect if Accepted</span>
+            <span class="font-body text-body-sm text-light-on-surface">Conflict ends immediately; 6 workers escorted safely; $130 reserve returned.</span>
+          </div>
+        </article>
+
+        <!-- Your Counter-Proposal -->
+        <article class="bg-light-surface-container-lowest border-2 border-gold-accent rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span class="inline-block px-gutter-sm py-gutter-xs rounded-sm bg-gold-tint text-on-gold-tint font-label text-label-sm mb-gutter-sm">Your Counter-Proposal</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm" data-design-text-token="headline-md">Reduced Escort Fee &amp; 2-Round Truce</h3>
+            <div class="space-y-gutter-sm">
+              <div class="flex items-center justify-between bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface">Cash Settlement</span>
+                <span class="font-mono text-mono-lg text-light-secondary tabular-nums">$140</span>
+              </div>
+              <div class="flex items-center justify-between bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface">Mooring Obligation</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">2 Rounds (Daylight Only)</span>
+              </div>
+              <div class="flex items-center justify-between bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface">Tactical Time Cost</span>
+                <span class="font-mono text-mono-md text-success tabular-nums">0 Exchanges</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-warning-container/40 border border-warning rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-on-warning-container block">Obligation Note</span>
+            <span class="font-body text-body-sm text-on-warning-container">Commercial delivery schedules at Grain Exchange remain your responsibility to fulfil separately.</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Footer Actions -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+        <a href="../tactical-battlefield/TacticalBattlefield.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:border-gold-accent">
+          <span data-design-text-token="label-lg">Leave Parley (Battlefield Unchanged)</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../tactical-resolution/TacticalResolution.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:border-gold-accent">
+            <span data-design-text-token="label-lg">Accept Their Terms ($220)</span>
+          </a>
+          <a href="../tactical-resolution/TacticalResolution.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+            <span data-design-text-token="label-lg">Propose Counter Terms ($140)</span>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Tactical 2C — Unit Roles & Clan Sheet -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — Unit Roles &amp; Clan Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../tactical-battlefield-map/TacticalBattlefieldMap.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Battlefield Map</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Unit Roles, Clan Palettes &amp; Status Indicators</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Supporting sprite &amp; crest sheet · Proposed tactical visual system (to be reconciled with engine)</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 4x4 Matrix: 4 Roles x 4 Clan Palettes -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+        <div class="mb-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Four Roles Across Four Clan Palettes</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Each role keeps an unmistakable silhouette and equipment badge; each clan maintains a consistent two-tone palette and original crest.</p>
+        </div>
+
+        <div id="matrix-grid" class="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-start">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+      <!-- State Indicators & Neutral Tokens -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm" data-design-text-token="headline-md">Unit State Indicators</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">Neutral selection ring preserves clan allegiance; status pips sit outside the sprite silhouette.</p>
+          <div id="state-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm"></div>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm" data-design-text-token="headline-md">Civilians &amp; Unverified Contacts</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">Non-combatants use neutral workwear; unobserved enemies show an uncertainty marker without leaking role or strength.</p>
+          <div id="neutral-strip" class="grid grid-cols-2 gap-gutter-md"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CLANS = [
+      { key: 'bellini', name: 'Bellini', palette: 'Deep Blue & Brass', primary: '#1F3A60', accent: '#C99A3B', crest: 'M 8 2 L 14 8 L 8 14 L 2 8 Z' },
+      { key: 'valenti', name: 'Valenti', palette: 'Burgundy & Ivory', primary: '#6B1426', accent: '#F4ECE0', crest: 'M 3 3 L 8 13 L 13 3 L 8 6 Z' },
+      { key: 'ferraro', name: 'Ferraro', palette: 'Forest & Silver', primary: '#234F36', accent: '#C8D1D8', crest: 'M 8 1 L 10 6 L 15 8 L 10 10 L 8 15 L 6 10 L 1 8 L 6 6 Z' },
+      { key: 'moretti', name: 'Moretti', palette: 'Violet & Bronze', primary: '#4B2D63', accent: '#B57644', crest: 'M 4 2 H 12 V 14 H 4 Z' }
+    ];
+
+    const ROLES = [
+      { key: 'scout', name: 'Scout', ability: 'Reconnoitre route', weakness: 'Poor at holding ground' },
+      { key: 'guard', name: 'Guard', ability: 'Hold chokepoint / protect', weakness: 'Limited mobility' },
+      { key: 'enforcer', name: 'Enforcer', ability: 'Pressure / contest', weakness: 'Higher fatigue' },
+      { key: 'specialist', name: 'Specialist', ability: 'Open blocked access', weakness: 'Needs support' }
+    ];
+
+    function spriteSVG(role, primary, accent) {
+      const skin = '#E8B892', dark = '#1E1612';
+      let gear = '';
+      if (role === 'guard') {
+        gear = `<rect x="4" y="1" width="8" height="2" fill="${primary}"/><rect x="3" y="3" width="10" height="1" fill="${accent}"/><rect x="3" y="9" width="10" height="5" fill="${primary}"/><rect x="5" y="9" width="6" height="4" fill="${accent}"/><rect x="1" y="9" width="2" height="5" fill="${accent}"/>`;
+      } else if (role === 'scout') {
+        gear = `<rect x="4" y="1" width="8" height="3" fill="${primary}"/><rect x="4" y="9" width="8" height="5" fill="${primary}"/><rect x="5" y="7" width="6" height="2" fill="${dark}"/><rect x="6" y="7" width="1" height="1" fill="${accent}"/><rect x="9" y="7" width="1" height="1" fill="${accent}"/>`;
+      } else if (role === 'enforcer') {
+        gear = `<rect x="2" y="2" width="12" height="1" fill="${dark}"/><rect x="4" y="0" width="8" height="2" fill="${primary}"/><rect x="4" y="5" width="8" height="2" fill="${dark}"/><rect x="2" y="9" width="12" height="6" fill="${primary}"/><rect x="7" y="9" width="2" height="5" fill="${accent}"/>`;
+      } else if (role === 'specialist') {
+        gear = `<rect x="4" y="1" width="8" height="2" fill="${primary}"/><rect x="5" y="3" width="6" height="1" fill="${accent}"/><rect x="4" y="9" width="8" height="5" fill="${primary}"/><rect x="12" y="10" width="2" height="4" fill="${accent}"/><rect x="2" y="11" width="2" height="3" fill="#6E5034"/>`;
+      } else {
+        gear = `<rect x="4" y="1" width="8" height="2" fill="${primary}"/><rect x="4" y="9" width="8" height="5" fill="${accent}"/>`;
+      }
+      return `<svg width="48" height="54" viewBox="0 0 16 18" shape-rendering="crispEdges"><rect x="4" y="3" width="8" height="6" fill="${skin}"/><rect x="5" y="5" width="2" height="2" fill="${dark}"/><rect x="9" y="5" width="2" height="2" fill="${dark}"/><rect x="4" y="14" width="3" height="3" fill="${dark}"/><rect x="9" y="14" width="3" height="3" fill="${dark}"/>${gear}</svg>`;
+    }
+
+    const matrix = document.getElementById('matrix-grid');
+    let mHtml = `<div class="hidden md:block"></div>`;
+    CLANS.forEach(c => {
+      mHtml += `
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 16 16"><path d="${c.crest}" fill="${c.primary}" stroke="${c.accent}" stroke-width="1.5"/></svg>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">${c.name}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${c.palette}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    ROLES.forEach(r => {
+      mHtml += `
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+          <p class="font-title text-title-md text-light-on-surface">${r.name}</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">${r.ability}</p>
+          <p class="font-body text-body-sm text-light-primary mt-gutter-xs">Weak: ${r.weakness}</p>
+        </div>
+      `;
+      CLANS.forEach(c => {
+        mHtml += `
+          <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs">
+            <div class="relative flex items-center justify-center">
+              ${spriteSVG(r.key, c.primary, c.accent)}
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">${c.name} ${r.name}</span>
+          </div>
+        `;
+      });
+    });
+    matrix.innerHTML = mHtml;
+
+    document.getElementById('state-strip').innerHTML = [
+      { label: 'Selected', note: 'Neutral ring', ring: 'ring-2 ring-light-on-surface ring-offset-2', pip: '' },
+      { label: 'Acted', note: 'Muted base', ring: 'opacity-65', pip: '✓' },
+      { label: 'Wounded', note: 'Crimson pip', ring: '', pip: '!' },
+      { label: 'Unavailable', note: 'Resting / locked', ring: 'grayscale opacity-55', pip: '—' }
+    ].map(s => `
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex flex-col items-center text-center gap-gutter-xs">
+        <div class="p-gutter-xs rounded-full ${s.ring} relative">
+          ${spriteSVG('guard', '#1F3A60', '#C99A3B')}
+        </div>
+        <span class="font-label text-label-md text-light-on-surface">${s.label}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">${s.note}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('neutral-strip').innerHTML = `
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center gap-gutter-md">
+        ${spriteSVG('civilian', '#8A8175', '#EDE6DA')}
+        <div>
+          <p class="font-title text-title-md text-light-on-surface">Civilians (×6)</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Neutral workwear, no clan crest.</p>
+        </div>
+      </div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-light-inverse-surface text-warning-container border-2 border-warning flex items-center justify-center font-headline text-headline-md shrink-0">?</div>
+        <div>
+          <p class="font-title text-title-md text-light-on-surface">Unknown Contact</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Hides role &amp; strength until scouted.</p>
+        </div>
+      </div>
+    `;
+  </script>
+
+
+</body></html>
+
+<!-- Tactical 4 — Commander Report -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — Commander Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Commander Report — End of Exchange 1</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Screen 4 of 5 · Battlefield remains visible while Commander Marcus reports outcomes</p>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">Exchange 1 Resolved</span>
+      </div>
+    </header>
+
+    <!-- Main 12-Col Layout: Visible Battlefield (6 cols) + Marcus Report (6 cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left (6 cols): Updated Battlefield Snapshot -->
+      <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Updated Battlefield State</h2>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums">B2 Gate Open · C4 Unchecked</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-xs bg-light-surface-dim/50 p-gutter-sm rounded border border-light-outline-variant">
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">A1</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border-2 border-gold-accent bg-district-stoneworks-container flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-district-stoneworks-container">A2</span>
+            <span class="font-label text-label-sm text-on-district-stoneworks-container">Team C</span>
+          </div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">A3</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">A4</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high"><span class="font-mono text-mono-sm text-light-on-surface-variant">A5 Wall</span></div>
+
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">B1</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border-2 border-gold-accent bg-gold-tint flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-gold-tint">B2 Open</span>
+            <span class="font-label text-label-sm text-on-gold-tint">Team A</span>
+          </div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">B3 Bay</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">B4 Hall</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-error bg-light-error-container/40 flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container">B5</span>
+            <span class="font-label text-label-sm text-light-on-error-container">6 Workers</span>
+          </div>
+
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-district-market-container flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-district-market-container">C1</span>
+            <span class="font-label text-label-sm text-on-district-market-container">Team B</span>
+          </div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-error bg-light-error-container/60 flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container">C2</span>
+            <span class="font-label text-label-sm text-light-on-error-container">Pickets</span>
+          </div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">C3</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high"><span class="font-mono text-mono-sm text-light-on-surface-variant">C4 (?)</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">C5</span></div>
+
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-high"><span class="font-mono text-mono-sm text-light-on-surface-variant">D1</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">D2</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-error bg-light-error-container/40 flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-light-on-error-container">D3</span>
+            <span class="font-label text-label-sm text-light-on-error-container">Reyes (?)</span>
+          </div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">D4</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">D5</span></div>
+
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40"><span class="font-mono text-mono-sm text-on-district-stoneworks-container">E1</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40"><span class="font-mono text-mono-sm text-on-district-stoneworks-container">E2</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-district-stoneworks-container/40"><span class="font-mono text-mono-sm text-on-district-stoneworks-container">E3</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border border-light-outline-variant bg-light-surface"><span class="font-mono text-mono-sm text-light-on-surface-variant">E4</span></div>
+          <div class="min-h-20 p-gutter-xs rounded border-2 border-success bg-success-container flex flex-col justify-between">
+            <span class="font-mono text-mono-sm text-on-success-container">E5</span>
+            <span class="font-label text-label-sm text-on-success-container">Exit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right (6 cols): Commander Marcus Structured Report -->
+      <aside class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8UPWujWSBUrFp6NjkpeMWKhzR65spfw-g9MQZkGD8Czlw_NBEtfjELDlWIjJALiBS2fJoR7OAJjNwfkH9Ccf0d0a_ndvUVDP5YPs2RXq2DP349lME-53PgymXxIqh0gfqDkmMXCvlKqxf2fzXBbGLBe17RF9c-oBwHUAlEZUpZXugzd7GI2LuOoY6DB1Mfvratqi0hWgzSrLptVyMj2a0d2Ys7zYlEel4GDlv9LUkfH9rHydjVR8jRVcQnZLEKYvMKQ" alt="Commander Marcus" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Commander Marcus</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">&#34;Gate B2 is open. The interior corridor to the North Office is clear for now.&#34;</p>
+          </div>
+        </div>
+
+        <div class="space-y-gutter-sm">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">1. What You Ordered</span>
+            <p class="font-body text-body-sm text-light-on-surface">Wardens unchain Gate B2; Dockwrights flank to Service Alley A2; Escorts hold C1.</p>
+          </div>
+          <div class="bg-success-container/40 border border-success rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-on-success-container block">2. What Actually Happened</span>
+            <p class="font-body text-body-sm text-on-success-container">Bolt cutters cleared B2 cleanly. Team A stepped into the gatehouse; 1 Warden took a bruised shoulder from thrown gravel. Team C reached A2 undetected.</p>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">3. What Was Observed</span>
+            <p class="font-body text-body-sm text-light-on-surface">Courtyard pickets at C2 shifted slightly east toward C3, leaving the interior Loading Bay (B3) unguarded.</p>
+          </div>
+          <div class="bg-warning-container/40 border border-warning rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-on-warning-container block">4. What Remains Uncertain</span>
+            <p class="font-body text-body-sm text-on-warning-container">Whether Reyes has a watcher behind the Timber Crates at C4 covering the crane apron.</p>
+          </div>
+          <div class="bg-gold-tint border border-gold-accent rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-on-gold-tint block">5. Decision Now Available</span>
+            <p class="font-body text-body-sm text-on-gold-tint">Push Team A &amp; Team B through B3–B4 to escort the 6 workers out via E5, or open parley with Reyes now that B2 is breached.</p>
+          </div>
+        </div>
+
+        <!-- Expandable Detailed Calculation -->
+        <details class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+          <summary class="font-label text-label-md text-light-on-surface cursor-pointer">Detailed Positional Factors (Proposed Engine Reconciliation)</summary>
+          <ul class="font-body text-body-sm text-light-on-surface-variant list-disc pl-gutter-md mt-gutter-xs space-y-gutter-xs">
+            <li>Cover modifier: Gatehouse frame (+1 protection) vs Courtyard gravel volley.</li>
+            <li>Cohesion: Wardens remain Steady (3 → 3); Fatigue shifted Fresh → Light.</li>
+            <li>Flank pressure: Dockwrights at A2 deny Valenti reinforcement along North Catwalk.</li>
+          </ul>
+        </details>
+
+        <!-- Optional "Help me think this through" -->
+        <details class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+          <summary class="font-label text-label-md text-light-primary cursor-pointer">Help me think this through (Adviser Clara)</summary>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">Clara: &#34;You don&#39;t need to clear the courtyard. If Team C screens the north catwalk while Team A reaches B5, the workers can exit via E5 in one more exchange.&#34;</p>
+        </details>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <a href="../tactical-battlefield/TacticalBattlefield.html" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:border-gold-accent">
+            <span data-design-text-token="label-lg">Issue Exchange 2 Orders</span>
+          </a>
+          <a href="../tactical-resolution/TacticalResolution.html" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Escort &amp; Resolve Operation</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Tactical 5 — Resolution & Return -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — Resolution &amp; Return</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header with Outcome State Switcher (Success / Compromise / Withdrawal) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Operation Resolution — Saltwind Warehouse &amp; Quay</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Screen 5 of 5 · Inspect all three outcome states before returning to headquarters</p>
+        </div>
+
+        <div class="inline-flex bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs gap-gutter-xs">
+          <button type="button" id="btn-success" onclick="setOutcome(&#39;success&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Success</button>
+          <button type="button" id="btn-compromise" onclick="setOutcome(&#39;compromise&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Compromise</button>
+          <button type="button" id="btn-withdrawal" onclick="setOutcome(&#39;withdrawal&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">Withdrawal</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Outcome Banner -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 h-56 md:h-auto">
+          <img id="res-img" src="https://lh3.googleusercontent.com/aida/ALJJyrABIQekhbhpK_UdbMDlff1MTNvg7AmhQW3v1tTzBTMn5DSjs779OOi5obCMpM92LUM_hx8AsWFEM4CPEwS_sjkG4-luxZWAYbMqrw_tlFFxoDao7Q0RYnMODaHAQrqzNOZv5Sz5BtD6j00W3CVH3XhsXeVBKRa5y5MOyNKdrVGFzfR8SZqwQwvacGnpwAFHQWNmv6xvEMKP1rQyOSw9qFisJpFV6bvo8rNi3JlLvlt-YXRtHhdZebl0dQ7a-2yfSA" alt="Saltwind outcome scene" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <span id="res-badge" class="inline-block px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm mb-gutter-xs">Objective Achieved</span>
+            <h2 id="res-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">All 6 Workers Escorted to Extraction</h2>
+            <p id="res-desc" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty" data-design-text-token="body-md">Team A secured the North Office corridor while Team C pinned the north catwalk, allowing all six loaders to reach the Quay Exit without a pitched brawl.</p>
+          </div>
+          <div class="bg-warning-container/40 border border-warning rounded p-gutter-sm">
+            <span class="font-label text-label-sm text-on-warning-container block">Commercial Delivery Note</span>
+            <p class="font-body text-body-sm text-on-warning-container">Securing physical access at Saltwind does <strong>not</strong> automatically fulfil commercial delivery promises to the Grain Exchange; dispatch still requires your turn action.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separate Reporting Grid (6 Distinct Fields) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Workers Rescued</span>
+          <p id="m-workers" class="font-mono text-mono-lg text-success tabular-nums">6 / 6 Safe</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Access Secured</span>
+          <p id="m-access" class="font-title text-title-md text-light-on-surface">Quay Gate &amp; Exit Open</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Personnel Status</span>
+          <p id="m-personnel" class="font-body text-body-md text-light-on-surface">1 Warden bruised (1 turn rest)</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Business Damage</span>
+          <p id="m-damage" class="font-body text-body-md text-light-on-surface">Gate chain &amp; lock ($40 repair)</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Funds Spent &amp; Released</span>
+          <p id="m-funds" class="font-mono text-mono-md text-light-secondary tabular-nums">$180 spent · $170 released</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Remaining Promises / Obligations</span>
+          <p id="m-obligations" class="font-body text-body-md text-light-on-surface">None to Valenti; Grain Exchange haulage pending</p>
+        </div>
+      </section>
+
+      <!-- Returning Conversation Preview & Return to HQ -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzp_rDituNfM6HCLKyUQbfboG79RI6a_AR6AxPKQ3pdOL5Ojd9d7D8lt3BtWqSgFN8m5j8HCr5j-Em7haaJDyA_NB_nboAn1dReKIUacxXMr2FDrvYCSXcWZnu22yTl_jIu5wrEpDLN_1K_WTEeRUn-GmP2rcbYtqMVk3aQl0-1R2oVIFA4agc8zAL7bgEvGT7KBZQN4qGkTKtylj8lzBDW9jltp0SLb_mI1qtk58qbuptYiYw2-T_EIpIiSuUs3M" alt="Adviser Clara Ashford" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant block">Returning Headquarters Briefing</span>
+            <p id="res-quote" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Clara: &#34;Nora confirmed all six loaders are home. Marcus is resting one Warden, and $170 of unused reserve is back in the ledger.&#34;</p>
+          </div>
+        </div>
+        <a href="../headquarters/Headquarters.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Return to Headquarters</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="002f4797efa86086===../../images/scene_victory_slipway.jpg|||df46c6e7888b0890===../../images/scene_compromise_parley.jpg|||e0bcdd51e7cf00aa===../../images/scene_withdrawal_quay.jpg">
+    const OUTCOMES = {
+      success: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrABIQekhbhpK_UdbMDlff1MTNvg7AmhQW3v1tTzBTMn5DSjs779OOi5obCMpM92LUM_hx8AsWFEM4CPEwS_sjkG4-luxZWAYbMqrw_tlFFxoDao7Q0RYnMODaHAQrqzNOZv5Sz5BtD6j00W3CVH3XhsXeVBKRa5y5MOyNKdrVGFzfR8SZqwQwvacGnpwAFHQWNmv6xvEMKP1rQyOSw9qFisJpFV6bvo8rNi3JlLvlt-YXRtHhdZebl0dQ7a-2yfSA',
+        badge: 'Objective Achieved',
+        title: 'All 6 Workers Escorted to Extraction',
+        desc: 'Team A secured the North Office corridor while Team C pinned the north catwalk, allowing all six loaders to reach the Quay Exit without a pitched brawl.',
+        workers: '6 / 6 Safe',
+        access: 'Quay Gate & Exit Open',
+        personnel: '1 Warden bruised (1 turn rest)',
+        damage: 'Gate chain & lock ($40 repair)',
+        funds: '$180 spent · $170 released',
+        obligations: 'None to Valenti; Grain Exchange haulage pending',
+        quote: 'Clara: "Nora confirmed all six loaders are home. Marcus is resting one Warden, and $170 of unused reserve is back in the ledger."'
+      },
+      compromise: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrClXfNRa17pIwWd7wLxA4zTuUmmL5u5IERLF7xoSdy4fBq-WT_A3qZoG-f32u6dzBYSOFtyJxT1Lb6SpaVsx6olkGmRX4DNqy48pUdKVUiS_aEmFOiL18Q0_mNhhqHaMN35ta91tyNMUgtOdT5hCit2QFkvMycatdoWBY3xhicq8oJZzgNqCQgYUd2sVH35HKMSqZQCPXJAyiJj0IboDUpRqBudnCnE6I_pxmUtY3hI9rXpwXxEd8ISGfInP5PmSPQY',
+        badge: 'Negotiated Settlement',
+        title: 'Workers Released Under Quay Truce',
+        desc: 'Dante Reyes unchained the gate after accepting your counter-proposal, trading a $140 escort fee and two rounds of daylight east-pier mooring for zero injuries.',
+        workers: '6 / 6 Safe (Tolled)',
+        access: 'Shared Quay Access (2 Rds)',
+        personnel: 'All 3 teams uninjured',
+        damage: 'None ($0 repair)',
+        funds: '$320 spent · $30 released',
+        obligations: '2-round Valenti daylight mooring; Grain haulage pending',
+        quote: 'Clara: "The loaders are safe and nobody bled, though Valenti will expect east-pier mooring for the next two rounds."'
+      },
+      withdrawal: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBEiB0A4qDmbMOsDf4tceeTw5VbxziYFAhPKEleEXLkIXrd0XPFd8mKlzkQx8eKF8_Ws6GqlBPUo-1pleYy9K77NBS3JI9PxdyvE6FJ0FwCozi1Eh1SYjy1V0eDS9H26YrH46OLFy-YmsoJ79Co27llkE-sEAmmCIgVxu63nwxQJyXqK6AamNtrdyPa3uYGi6mID9CPMCDMzx6PsZpSuQjLNar_fhaZ_1oj3GnJUrNIGe1jKsr59IxrXvYrCblT3g',
+        badge: 'Tactical Withdrawal',
+        title: 'Teams Pulled Back to West Approach',
+        desc: 'Marcus ordered a disciplined pull-back when Valenti pickets threatened to seal the street approach. Personnel are preserved, but the quay remains obstructed.',
+        workers: '0 / 6 Extracted (Still in Office)',
+        access: 'Quay Remains Obstructed',
+        personnel: 'All 3 teams intact (Light fatigue)',
+        damage: 'Unassessed ($0 spent on repairs)',
+        funds: '$180 entry spent · $170 released',
+        obligations: 'Saltwind blockade unresolved; workers await relief',
+        quote: 'Clara: "We kept our teams intact, but Nora\'s loaders are still inside Saltwind. We\'ll need a fresh plan next turn."'
+      }
+    };
+
+    function setOutcome(key) {
+      const o = OUTCOMES[key];
+      if (!o) return;
+      document.getElementById('res-img').src = o.img;
+      document.getElementById('res-badge').textContent = o.badge;
+      document.getElementById('res-title').textContent = o.title;
+      document.getElementById('res-desc').textContent = o.desc;
+      document.getElementById('m-workers').textContent = o.workers;
+      document.getElementById('m-access').textContent = o.access;
+      document.getElementById('m-personnel').textContent = o.personnel;
+      document.getElementById('m-damage').textContent = o.damage;
+      document.getElementById('m-funds').textContent = o.funds;
+      document.getElementById('m-obligations').textContent = o.obligations;
+      document.getElementById('res-quote').textContent = o.quote;
+
+      ['success', 'compromise', 'withdrawal'].forEach(k => {
+        const b = document.getElementById('btn-' + k);
+        if (k === key) {
+          b.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm';
+        } else {
+          b.className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

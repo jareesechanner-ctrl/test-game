@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood &amp; Stone — 2D Harbour City Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#B88A2C',
+        'gold-tint': '#F9EED4',
+        'on-gold-tint': '#4A3404',
+        'district-tannery': '#B85435',
+        'district-tannery-container': '#FBE6DF',
+        'on-district-tannery-container': '#5C1E0C',
+        'district-market': '#3F6A4E',
+        'district-market-container': '#E2EFE6',
+        'on-district-market-container': '#143520',
+        'district-stoneworks': '#3A5A78',
+        'district-stoneworks-container': '#E1EBF4',
+        'on-district-stoneworks-container': '#122B42',
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8F3DC',
+        'on-success-container': '#1B4332',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0C2',
+        'on-warning-container': '#4D3200',
+        'light-primary': '#5C0B1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2332',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC965',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#003420',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D31',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5EDE0',
+        'light-on-background': '#231A11',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#E8D7C8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FDEBDB',
+        'light-surface-container-high': '#F7E5D6',
+        'light-surface-container-highest': '#F1DFD0',
+        'light-on-surface': '#231A11',
+        'light-surface-variant': '#F8DCDD',
+        'light-on-surface-variant': '#554243',
+        'light-outline': '#887273',
+        'light-outline-variant': '#D4C4B5',
+        'light-inverse-surface': '#392F24',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#FFB2B8',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Proza+Libre:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .map-bldg { cursor: pointer; transition: transform 120ms ease-out; transform-box: fill-box; transform-origin: center; }
+    .map-bldg:hover { transform: scale(1.03); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../headquarters/Headquarters.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Return to Headquarters</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Harbour Metropolis — 4-Family City Map</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Round 4 · Four Clans, Modernised Businesses &amp; Active Incidents (Proposed UI)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Treasury</span>
+            <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">$1,240</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm bg-gold-tint border border-gold-accent rounded px-gutter-md py-gutter-xs">
+            <span class="font-label text-label-sm text-on-gold-tint" data-design-text-token="label-sm">Active Incident</span>
+            <span class="font-mono text-mono-sm text-on-gold-tint tabular-nums" data-design-text-token="mono-sm">1 Urgent</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 12-Col Layout: 4-Family City Map (7 cols) + Inspector (5 cols) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left (7 cols): Sprawling 4-Family Metropolis Map -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Harbour Metropolis</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Four family territories across river bridges, rail yards, and waterfront piers.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-district-stoneworks-container text-on-district-stoneworks-container font-label text-label-sm">Bellini</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">Valenti</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-district-market-container text-on-district-market-container font-label text-label-sm">Ferraro</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">Moretti</span>
+          </div>
+        </div>
+
+        <!-- 2.5D Illustrated 4-Family Metropolis Map with Interactive Pins -->
+        <div class="relative border border-light-outline-variant rounded overflow-hidden bg-light-surface-dim/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoZYSZ3YXzSFZtFyDb-0p1G9yMMWvv1JZ2Q7b-OvnSES8lqvZjdjy8P1_vg9KGRCMn_mrnzRHUN6rrH2D6tkkz2B7HuN27-vkCNHqkGu-dZIkIajoclS9wfzfRfG25jr7iCrilVaazhTg-JbpMoqoJ6g1siuKaQW_FHQcNqi9mJEf2RlncKtoBy7pYTMkWyD8buCUXqlZDUW4V20Pu16cUuLceyU7QO4JkZvADVfW4jp6DPIkSEdEbqxRIZKmkskWc1Q" alt="Expansive 2.5D illustrated 4-family port metropolis with river bridges, rail yards, parks, and spaced-out commercial districts" class="w-full h-auto block">
+
+          <!-- 4 FAMILY HQs -->
+          <button type="button" onclick="selectLoc(&#39;hq&#39;)" style="left: 41%; top: 52%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-district-stoneworks text-light-on-primary border-2 border-light-surface-container-lowest shadow-sm">
+            <span class="font-label text-label-sm whitespace-nowrap">Bellini HQ</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;valenti&#39;)" style="left: 88%; top: 72%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary border-2 border-light-surface-container-lowest shadow-sm">
+            <span class="font-label text-label-sm whitespace-nowrap">Valenti HQ</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;ferraro&#39;)" style="left: 88%; top: 18%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-success text-on-success border-2 border-light-surface-container-lowest shadow-sm">
+            <span class="font-label text-label-sm whitespace-nowrap">Ferraro HQ</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;moretti&#39;)" style="left: 11%; top: 14%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-inverse-surface text-light-inverse-on-surface border-2 border-light-surface-container-lowest shadow-sm">
+            <span class="font-label text-label-sm whitespace-nowrap">Moretti HQ</span>
+          </button>
+
+          <!-- 6 MODERNISED BUSINESSES SPACED ACROSS DISTRICTS -->
+          <button type="button" onclick="selectLoc(&#39;saltwind&#39;)" style="left: 20%; top: 69%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest border-2 border-gold-accent shadow-md">
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-light-error text-light-on-error font-label text-label-sm shrink-0">!</span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Saltwind Quay</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;apex&#39;)" style="left: 30%; top: 11%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-district-stoneworks shrink-0"></span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Apex Steel</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;coldstorage&#39;)" style="left: 14%; top: 32%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-district-tannery shrink-0"></span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Cold Storage</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;roastery&#39;)" style="left: 73%; top: 17%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-district-market shrink-0"></span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Mercer Roastery</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;clinic&#39;)" style="left: 70%; top: 41%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-error shrink-0"></span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Union Clinic</span>
+          </button>
+
+          <button type="button" onclick="selectLoc(&#39;railfreight&#39;)" style="left: 78%; top: 89%;" class="map-bldg -translate-x-1/2 -translate-y-1/2 absolute inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0"></span>
+            <span class="font-label text-label-sm text-light-on-surface whitespace-nowrap">Eastgate Freight</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right (5 cols): Incident / Business Inspection Panel -->
+      <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <span id="insp-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm mb-gutter-xs">Urgent Incident · Riverfront Pier</span>
+            <h2 id="insp-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Saltwind Logistics &amp; Quay</h2>
+            <p id="insp-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Riverfront Ward · Owned by Bellini Trust</p>
+          </div>
+        </div>
+
+        <!-- Who Contacted You -->
+        <div class="flex items-center gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+          <img id="insp-portrait" src="https://lh3.googleusercontent.com/aida/ALJJyrDsN9ifyUAZybnGEqcTXZTfhCCM8jszDhaLjwuX1D6Ry7UZX-AZXx4brmjY9QgCbpU3fUwyG0VwguBjmKQ4C4l2Nc3RGUOYihGunzA40Jbl6GnUk2wrfsA4W3f8bazKCSyam600tJPOE5yaZABtcM3drX_2MKAn36G_dQknSKQwScRk7_hTNwmjM2ckN0plTtqWsgi76neEPtaE3I4ek5yHWNWDJzRwkCJJCmMCe1EvEpJm-V-SEs17ASR0H20I8fdD" alt="Contact portrait" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+          <div>
+            <p id="insp-contact" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nora — Dock Supervisor</p>
+            <p id="insp-quote" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">&#34;Dante Reyes&#39;s crew chained the main quay gate at dawn. Six night-shift loaders are still inside the north office.&#34;</p>
+          </div>
+        </div>
+
+        <!-- Confirmed Facts vs Unknowns -->
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <div class="bg-light-surface border border-light-outline-variant rounded p-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface mb-gutter-xs" data-design-text-token="label-md">Confirmed Facts</h3>
+            <ul id="insp-facts" class="font-body text-body-sm text-light-on-surface-variant list-disc pl-gutter-md space-y-gutter-xs">
+              <li>Main quay gate is chained; street approach and side service alley remain open.</li>
+              <li>Six workers are sheltering in the north office.</li>
+              <li>Dante Reyes is leading the Valenti crew on-site.</li>
+            </ul>
+          </div>
+          <div class="bg-warning-container/40 border border-warning rounded p-gutter-sm">
+            <h3 class="font-label text-label-md text-on-warning-container mb-gutter-xs" data-design-text-token="label-md">Remaining Unknowns</h3>
+            <ul id="insp-unknowns" class="font-body text-body-sm text-on-warning-container list-disc pl-gutter-md space-y-gutter-xs">
+              <li>Whether an extra watcher is staged behind the south cargo containers.</li>
+              <li>Whether Valenti reserves are staged at the East Terminal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Relevant People & Cost -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+          <div>
+            <span id="insp-meta-label" class="font-label text-label-sm text-light-on-surface-variant block">Assigned Commander</span>
+            <span id="insp-meta-val" class="font-title text-title-md text-light-on-surface">Commander Marcus</span>
+          </div>
+          <div class="text-right">
+            <span id="insp-cost-label" class="font-label text-label-sm text-light-on-surface-variant block">Est. Entry Reserve</span>
+            <span id="insp-cost-val" class="font-mono text-mono-md text-light-secondary tabular-nums">$180 – $350</span>
+          </div>
+        </div>
+
+        <!-- Available Responses -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <a href="../tactical-briefing/TacticalBriefing.html" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg">Open Tactical Briefing</span>
+          </a>
+          <a href="../tactical-negotiation/TacticalNegotiation.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:border-gold-accent">
+            <span data-design-text-token="label-md">Contact Commander</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="c0121a0775c87d02===../../images/portrait_nora_supervisor.jpg|||ed9e97f9760e80ef===../../images/portrait_hector_solis.jpg|||7401db8f3501d140===../../images/portrait_adviser_clara.jpg|||7401db8f3501d140===../../images/portrait_adviser_clara.jpg|||70227063f9d3deb0===../../images/portrait_family_head.jpg|||a71fbbe77b68bab5===../../images/portrait_commander_marcus.jpg|||7401db8f3501d140===../../images/portrait_adviser_clara.jpg|||7401db8f3501d140===../../images/portrait_adviser_clara.jpg|||ed9e97f9760e80ef===../../images/portrait_hector_solis.jpg|||19869bf93a0baca3===../../images/portrait_rival_valenti.jpg|||19869bf93a0baca3===../../images/portrait_rival_valenti.jpg">
+    const LOC_DATA = {
+      saltwind: {
+        badge: 'Urgent Incident · Riverfront Pier',
+        title: 'Saltwind Logistics & Quay',
+        sub: 'Riverfront Ward · Owned by Bellini Trust',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrDsN9ifyUAZybnGEqcTXZTfhCCM8jszDhaLjwuX1D6Ry7UZX-AZXx4brmjY9QgCbpU3fUwyG0VwguBjmKQ4C4l2Nc3RGUOYihGunzA40Jbl6GnUk2wrfsA4W3f8bazKCSyam600tJPOE5yaZABtcM3drX_2MKAn36G_dQknSKQwScRk7_hTNwmjM2ckN0plTtqWsgi76neEPtaE3I4ek5yHWNWDJzRwkCJJCmMCe1EvEpJm-V-SEs17ASR0H20I8fdD',
+        contact: 'Nora — Dock Supervisor',
+        quote: '"Dante Reyes\'s crew chained the main quay gate at dawn. Six night-shift loaders are still inside the north office."',
+        facts: ['Main quay gate is chained; street approach and side service alley remain open.', 'Six workers are sheltering in the north office.', 'Dante Reyes is leading the Valenti crew on-site.'],
+        unknowns: ['Whether an extra watcher is staged behind the south cargo containers.', 'Whether Valenti reserves are staged at the East Terminal.'],
+        metaLabel: 'Assigned Commander', metaVal: 'Commander Marcus',
+        costLabel: 'Est. Entry Reserve', costVal: '$180 – $350'
+      },
+      coldstorage: {
+        badge: 'Modern Business · Riverfront',
+        title: 'Harbour Cold Storage',
+        sub: 'Riverfront Ward · Owned by Hector Solis',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBxL2yAIxdR_rQSLeRE87iTfRMvkPkbrxw5q3w6_LCtfnqEYV83O6aVEay8IikAZREbz4dpB3tDRtnnEXKCetyBhXRGEheJH6REb8Mq3yukzlAa6EDJtV3Ouq-cl_8G1sniY1dfz1LmVorOmBCiSZ1ZIFKZWfaPacuMrR1RMT_vFB_1N1YRgyVKR4KVJyWfHQW3pC87os0gV00I82ZA_dd9taG1qPNUG09F_KHm7c0T8zv4znHOpmyKBVZJNYBeMA',
+        contact: 'Hector Solis — Owner',
+        quote: '"Refrigerated bays are running at capacity. My buyout offer stands if you want the deed settled cleanly."',
+        facts: ['Earns +$135/rd from cold-chain import contracts.', 'Direct road link to Saltwind Logistics & Quay.'],
+        unknowns: ['Whether Hector will back a syndicate transit toll.'],
+        metaLabel: 'Owner', metaVal: 'Hector Solis',
+        costLabel: 'Round Income', costVal: '+$135/rd'
+      },
+      roastery: {
+        badge: 'Modern Business · Market Quarter',
+        title: 'Mercer St. Roastery & Market',
+        sub: 'Market Quarter · Open Deed',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrC6xpAKR-AZZpWZME92sXT_ntvb-8QZExRzzhdDV-E5BanvkOMW33zS5Vgm9PybDgXDhW90g1OMDnAzMFGXhVqbPnVyH76vp3DcwpoaS1-DRbSn2mweaU6fkCk0Tcji6eGDvpbDeUWX3A-9RtMKxTIKA0w5euSmwK1uI9t69_zQ9cnYWcma9RnObZcG5MZqKCdbujyBvznZgyDlMh6jroEn7JFYrUs_69CZZA2x7Lp5V40saWlkOaK1KSUpSVythRY',
+        contact: 'Wholesale Manager',
+        quote: '"Morning coffee and dry-goods shipments from Saltwind are paused until the quay gate is cleared."',
+        facts: ['Earns +$120/rd when port deliveries flow.', 'High foot-traffic corner opposite City Park.'],
+        unknowns: ['Competing bid from Moretti brokers.'],
+        metaLabel: 'Status', metaVal: 'Available Deed',
+        costLabel: 'Round Income', costVal: '+$120/rd'
+      },
+      clinic: {
+        badge: 'Modern Business · Market Quarter',
+        title: 'Union Corner Pharmacy & Clinic',
+        sub: 'Market Quarter · Bellini-Aligned',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrC6xpAKR-AZZpWZME92sXT_ntvb-8QZExRzzhdDV-E5BanvkOMW33zS5Vgm9PybDgXDhW90g1OMDnAzMFGXhVqbPnVyH76vp3DcwpoaS1-DRbSn2mweaU6fkCk0Tcji6eGDvpbDeUWX3A-9RtMKxTIKA0w5euSmwK1uI9t69_zQ9cnYWcma9RnObZcG5MZqKCdbujyBvznZgyDlMh6jroEn7JFYrUs_69CZZA2x7Lp5V40saWlkOaK1KSUpSVythRY',
+        contact: 'Dr. Elena Morales',
+        quote: '"We can patch up bruised dock crew between rounds if you keep our supply street clear."',
+        facts: ['Earns +$110/rd.', 'Reduces squad recovery time after tactical incidents.'],
+        unknowns: ['None reported this turn.'],
+        metaLabel: 'Benefit', metaVal: 'Faster Recovery',
+        costLabel: 'Round Income', costVal: '+$110/rd'
+      },
+      credit: {
+        badge: 'Modern Business · Industrial',
+        title: 'First Harbour Credit & Mint',
+        sub: 'Industrial District · Open Deed',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrDEOpFWwtKBCbMvTkua6zegj5hrV7T81Ghk8VcuZQgshEzZ1-iljbf2O5P0RCZIY_VNFx1UYK_B8s2ROqPrMdJwcuj-37dRZlbZLtTSvT0mTRTX2D2tvs2PJ2s0uLlXSsbFFDczzIYCePmQcedemupb7E_TqFCM9sOLUDZMaZVSrWGYWbywWe23rMfO7GbsOBrfwHdBbshobYb1mBuP05eYSbha3YYPFkgUxlOqZaLcQLaOtXJhK8v7b9jiKylr',
+        contact: 'Branch Director',
+        quote: '"Commercial credit lines are open for families with verified waterfront collateral."',
+        facts: ['Earns +$150/rd.', 'Unlocks lower-interest instalment buyouts.'],
+        unknowns: ['Pending municipal audit next round.'],
+        metaLabel: 'Status', metaVal: 'Available Deed',
+        costLabel: 'Round Income', costVal: '+$150/rd'
+      },
+      apex: {
+        badge: 'Modern Business · Industrial',
+        title: 'Apex Concrete & Steel Supply',
+        sub: 'Industrial District · Open Deed',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrCtLz6q42Y-GgW8jWnPNZl4YVq8GLN9MMlqJqmJubunrsJk2t1DiWFPd5S5MnJtuaicAPSC6tTlx8n_s2VqkndIkVj97rHpKhpisq2O-nFD2rpQ8Ew6_UaqlIwRtSxeDoUB-6NV963yKOGNIhi9bthOmC7oiEdRNAv-qowoWkDaqm7mNNDbMxlGqDHAojfU3qfb8Z8PeI_jbb3aEMlKivoyJD5R6hRB7I4jiV2k0tTeyJIAsdCldhA-Y6D1wkwu3HYzyA',
+        contact: 'Yard Foreman',
+        quote: '"Operations are steady; no syndicate pickets spotted north of the canal bridge."',
+        facts: ['Earns +$165/rd.', 'Supplies structural steel for district upgrades.'],
+        unknowns: ['None reported this turn.'],
+        metaLabel: 'Status', metaVal: 'Available Deed',
+        costLabel: 'Round Income', costVal: '+$165/rd'
+      },
+      hq: {
+        badge: 'Family Seat · Riverfront',
+        title: 'Bellini Family HQ',
+        sub: 'Central Compound · Active Command',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrC6xpAKR-AZZpWZME92sXT_ntvb-8QZExRzzhdDV-E5BanvkOMW33zS5Vgm9PybDgXDhW90g1OMDnAzMFGXhVqbPnVyH76vp3DcwpoaS1-DRbSn2mweaU6fkCk0Tcji6eGDvpbDeUWX3A-9RtMKxTIKA0w5euSmwK1uI9t69_zQ9cnYWcma9RnObZcG5MZqKCdbujyBvznZgyDlMh6jroEn7JFYrUs_69CZZA2x7Lp5V40saWlkOaK1KSUpSVythRY',
+        contact: 'Adviser Clara Ashford',
+        quote: '"Three Bellini squads are staged at HQ. Saltwind should be resolved before evening haulage."',
+        facts: ['Treasury holds $1,240 in liquid funds.', 'Guard, Specialist, and Scout squads are ready.'],
+        unknowns: ['Valenti intentions toward Mercer Roastery next round.'],
+        metaLabel: 'Readiness', metaVal: '3 Squads Ready',
+        costLabel: 'Treasury', costVal: '$1,240'
+      },
+      ferraro: {
+        badge: 'Family Seat · Northeast Park',
+        title: 'Ferraro Family HQ',
+        sub: 'Market Quarter · Forest & Silver',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrC6xpAKR-AZZpWZME92sXT_ntvb-8QZExRzzhdDV-E5BanvkOMW33zS5Vgm9PybDgXDhW90g1OMDnAzMFGXhVqbPnVyH76vp3DcwpoaS1-DRbSn2mweaU6fkCk0Tcji6eGDvpbDeUWX3A-9RtMKxTIKA0w5euSmwK1uI9t69_zQ9cnYWcma9RnObZcG5MZqKCdbujyBvznZgyDlMh6jroEn7JFYrUs_69CZZA2x7Lp5V40saWlkOaK1KSUpSVythRY',
+        contact: 'Ferraro Envoy',
+        quote: '"We hold the parkside avenues and keep our lanes open to fair trade."',
+        facts: ['Controls Mercer Roastery approaches.', 'Neutral toward the Saltwind dispute.'],
+        unknowns: ['Whether Ferraro will bid on Union Clinic.'],
+        metaLabel: 'Stance', metaVal: 'Neutral',
+        costLabel: 'Standing', costVal: 'Cordial'
+      },
+      moretti: {
+        badge: 'Family Seat · Northwest Ridge',
+        title: 'Moretti Family HQ',
+        sub: 'Industrial Ridge · Violet & Bronze',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBxL2yAIxdR_rQSLeRE87iTfRMvkPkbrxw5q3w6_LCtfnqEYV83O6aVEay8IikAZREbz4dpB3tDRtnnEXKCetyBhXRGEheJH6REb8Mq3yukzlAa6EDJtV3Ouq-cl_8G1sniY1dfz1LmVorOmBCiSZ1ZIFKZWfaPacuMrR1RMT_vFB_1N1YRgyVKR4KVJyWfHQW3pC87os0gV00I82ZA_dd9taG1qPNUG09F_KHm7c0T8zv4znHOpmyKBVZJNYBeMA',
+        contact: 'Moretti Steward',
+        quote: '"High-ground credit and steel contracts flow through our ridge exchange."',
+        facts: ['Adjacent to Apex Concrete & Steel.', 'Monitors northern rail bridge.'],
+        unknowns: ['Reserve strength on the ridge.'],
+        metaLabel: 'Stance', metaVal: 'Watchful',
+        costLabel: 'Standing', costVal: 'Guarded'
+      },
+      railfreight: {
+        badge: 'Modern Business · Southeast Rail',
+        title: 'Eastgate Rail Freight',
+        sub: 'South Basin · Valenti-Aligned',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBbp-px-orkSOcfT4F978UO2D6dt-eYm61ZPL25I9PiEjgGz6pBhGnRL60DnZ9056YqGPSUTEZKGEnIa-ebrKZBQzKxsz9KgWeuVGAvSgYdAHGdVC_vmG-Sqd_iiJx6WTAsxKRQJRW4DQjhdTnySp26jq8YDbAwWhLwvatrz-FfjTW3BB7OTFMm8dRkFrvfiFWJtJ5JmtD39-ih6pMt45vylRis_iQYC806K4jroyThAXzHIBrPkRKpX4y9oLV5-eo',
+        contact: 'Yard Dispatcher',
+        quote: '"Freight cars are loaded for evening departure across the southern line."',
+        facts: ['Earns +$145/rd.', 'Connected to Valenti HQ roundhouse.'],
+        unknowns: ['Cargo manifest for tonight.'],
+        metaLabel: 'Owner', metaVal: 'Valenti',
+        costLabel: 'Round Income', costVal: '+$145/rd'
+      },
+      valenti: {
+        badge: 'Rival Holding · East Pier',
+        title: 'Valenti Freight Terminal',
+        sub: 'East Basin · Valenti Syndicate',
+        portrait: 'https://lh3.googleusercontent.com/aida/ALJJyrBbp-px-orkSOcfT4F978UO2D6dt-eYm61ZPL25I9PiEjgGz6pBhGnRL60DnZ9056YqGPSUTEZKGEnIa-ebrKZBQzKxsz9KgWeuVGAvSgYdAHGdVC_vmG-Sqd_iiJx6WTAsxKRQJRW4DQjhdTnySp26jq8YDbAwWhLwvatrz-FfjTW3BB7OTFMm8dRkFrvfiFWJtJ5JmtD39-ih6pMt45vylRis_iQYC806K4jroyThAXzHIBrPkRKpX4y9oLV5-eo',
+        contact: 'Valenti Dispatch',
+        quote: '"Dante Reyes holds field authority at Saltwind. Speak to him at the quay."',
+        facts: ['Staging yard for Valenti haulage trucks.'],
+        unknowns: ['Whether reinforcements are scheduled before dusk.'],
+        metaLabel: 'Field Lead', metaVal: 'Dante Reyes',
+        costLabel: 'Threat', costVal: 'Active'
+      }
+    };
+
+    function selectLoc(key) {
+      const d = LOC_DATA[key];
+      if (!d) return;
+      document.getElementById('insp-badge').textContent = d.badge;
+      document.getElementById('insp-title').textContent = d.title;
+      document.getElementById('insp-sub').textContent = d.sub;
+      document.getElementById('insp-portrait').src = d.portrait;
+      document.getElementById('insp-contact').textContent = d.contact;
+      document.getElementById('insp-quote').textContent = d.quote;
+      document.getElementById('insp-facts').innerHTML = d.facts.map(f => `<li>${f}</li>`).join('');
+      document.getElementById('insp-unknowns').innerHTML = d.unknowns.map(u => `<li>${u}</li>`).join('');
+      document.getElementById('insp-meta-label').textContent = d.metaLabel;
+      document.getElementById('insp-meta-val').textContent = d.metaVal;
+      document.getElementById('insp-cost-label').textContent = d.costLabel;
+      document.getElementById('insp-cost-val').textContent = d.costVal;
+    }
+  </script>
+
+
+</body></html>
